@@ -1,0 +1,141 @@
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: #0008;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.popup__content {
+  position: relative;
+  padding: 34px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  width: 430px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 25px #00000026;
+  color: #000;
+}
+
+.popup__content_content_image {
+  padding: 0;
+  width: auto;
+  background: transparent;
+  box-shadow: none;
+}
+
+.popup__title {
+  margin-bottom: 44px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.popup__field {
+  position: relative;
+  width: 100%;
+}
+
+.popup__input {
+  padding: 0 0 13px;
+  width: 100%;
+  font-size: 14px;
+  border: none;
+  border-bottom: 1px solid #c4c4c4;
+  line-height: 1;
+}
+
+.popup__error {
+  width: 100%;
+  max-height: 28px;
+  font-size: 12px;
+  color: red;
+  opacity: 0;
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.popup__error_visible {
+  opacity: 1;
+}
+
+.popup__input_type_error {
+  border-bottom-color: red;
+}
+
+.popup__input::placeholder {
+  color: #c4c4c4;
+}
+
+.popup__field:last-of-type {
+  margin-top: 34px;
+}
+
+.popup__button {
+  margin-top: 48px;
+  padding: 16px 0;
+  font-size: 18px;
+  border: none;
+  border-radius: 2px;
+  background-color: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.popup__button:hover {
+  opacity: 0.8;
+}
+
+.popup__close {
+  position: absolute;
+  top: -38px;
+  right: -38px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  background: url("../images/Close_Icon.svg") center / contain no-repeat;
+  border: none;
+}
+
+.popup__close:hover {
+  opacity: 0.6;
+}
+
+.popup__image {
+  max-width: 75vw;
+  max-height: 75vh;
+}
+
+.popup__image-title {
+  font-size: 12px;
+  color: #fff;
+}
+
+@media screen and (max-width: 544px) {
+  .popup__content {
+    margin: 0 19px;
+    padding: 25px 22px;
+  }
+
+  .popup__close {
+    width: 20px;
+    top: -38px;
+    right: 0;
+  }
+
+  .popup__content_content_image .popup__close {
+    top: -23px;
+    right: -23px;
+  }
+}
