@@ -3,7 +3,7 @@ export default function Card(props) {
   const { name, link, isLiked } = card;
 
   return (
-    <li className="element">
+    <article className="element">
       <img
         className="element__image"
         src={link}
@@ -23,6 +23,6 @@ export default function Card(props) {
           className={`element__like ${isLiked ? "element__like_active" : ""}`}
         />
       </div>
-    </li>
+    </article>
   );
 }

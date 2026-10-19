@@ -93,12 +93,11 @@ export default function Main() {
         </div>
       </section>
 
+      {/* CORRECCIÓN AQUÍ: sin <ul>, las tarjetas son hijas directas de .elements */}
       <section className="elements">
-        <ul className="cards__list">
-          {cards.map((card) => (
-            <Card key={card._id} card={card} onCardClick={handleCardClick} />
-          ))}
-        </ul>
+        {cards.map((card) => (
+          <Card key={card._id} card={card} onCardClick={handleCardClick} />
+        ))}
       </section>
 
       {popup && (
