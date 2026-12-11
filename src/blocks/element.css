@@ -32,8 +32,10 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  transition: opacity var(--transition-default);
+  z-index: 10; /* Asegura que esté por encima */
+  pointer-events: auto; /* Fuerza a recibir clics */
 }
+
 
 .element__trash:hover {
   opacity: var(--opacity-hover, 0.6);
@@ -72,7 +74,8 @@
   background: transparent url("../images/Like_Icon.svg") no-repeat center;
   border: none;
   cursor: pointer;
-  transition: opacity var(--transition-default);
+  z-index: 10; /* Asegura que esté por encima */
+  pointer-events: auto; /* Fuerza a recibir clics */
   flex-shrink: 0;
 }
 

@@ -1,10 +1,24 @@
+import { useRef, useContext } from "react";
+import { CurrentUserContext } from "../../../../contexts/CurrentUserContext"; // <-- Asegúrate de que tenga llaves
+
 export default function EditAvatar() {
+  const { handleUpdateAvatar } = useContext(CurrentUserContext);
+  const avatarRef = useRef();
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    handleUpdateAvatar({
+      avatar: avatarRef.current.value,
+    });
+  }
+
   return (
     <form
       className="popup__form"
       name="avatar-form"
       id="edit-avatar-form"
       noValidate
+      onSubmit={handleSubmit}
     >
       <label className="popup__field">
         <input
@@ -14,6 +28,7 @@ export default function EditAvatar() {
           placeholder="Enlace a la imagen"
           required
           type="url"
+          ref={avatarRef}
         />
         <span className="popup__error profile-picture-input-error"></span>
       </label>
