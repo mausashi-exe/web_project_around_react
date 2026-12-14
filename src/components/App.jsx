@@ -3,7 +3,8 @@ import Header from "./Header/Header.jsx";
 import Main from "./Main/Main.jsx";
 import Footer from "./Footer/Footer.jsx";
 import api from "../utils/api";
-import CurrentUserContext from "../contexts/CurrentUserContext";
+import { CurrentUserContext } from "../contexts/CurrentUserContext";
+import "./Main/components/RemoveCard/RemoveCard.css";
 
 function App() {
   const [currentUser, setCurrentUser] = useState({});
