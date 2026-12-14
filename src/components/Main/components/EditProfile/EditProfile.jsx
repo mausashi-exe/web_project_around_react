@@ -4,7 +4,6 @@ import { CurrentUserContext } from "../../../../contexts/CurrentUserContext";
 export default function EditProfile() {
   const { currentUser, handleUpdateUser } = useContext(CurrentUserContext);
   
-  // El || "" evita que el estado inicial sea undefined
   const [name, setName] = useState(currentUser.name || "");
   const [description, setDescription] = useState(currentUser.about || "");
 
@@ -23,7 +22,6 @@ export default function EditProfile() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    // Nos aseguramos de enviar strings válidos
     handleUpdateUser({ name: name, about: description });
   }
 
