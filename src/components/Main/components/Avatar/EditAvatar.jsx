@@ -4,19 +4,30 @@ import { CurrentUserContext } from "../../../../contexts/CurrentUserContext";
 export default function EditAvatar() {
   const { handleUpdateAvatar } = useContext(CurrentUserContext);
   const avatarRef = useRef();
+  const [error, setError] = useState("");
   const [isValid, setIsValid] = useState(false);
 
-  function handleChange() {
-    const url = avatarRef.current.value;
-    setIsValid(/^https?:\/\/.+/.test(url));
+  function validate(value) {
+    const trimmed = value.trim();
+    if (!/^https?:\/\/.+/.test(trimmed)) {
+      setError("Introduce una URL válida (http:// o https://)");
+      setIsValid(false);
+    } else {
+      setError("");
+      setIsValid(true);
+    }
+  }
+
+  function handleChange(e) {
+    validate(e.target.value);
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!isValid) return;
-    handleUpdateAvatar({
-      avatar: avatarRef.current.value,
-    });
+    const value = avatarRef.current.value.trim();
+    validate(value);
+    if (!/^https?:\/\/.+/.test(value)) return;
+    handleUpdateAvatar({ avatar: value });
   }
 
   return (
@@ -29,7 +40,7 @@ export default function EditAvatar() {
     >
       <label className="popup__field">
         <input
-          className="popup__input popup__input_type_url"
+          className={`popup__input popup__input_type_url ${error ? "popup__input_type_error" : ""}`}
           id="profile-picture-input"
           name="avatar"
           placeholder="Enlace a la imagen"
@@ -38,8 +49,8 @@ export default function EditAvatar() {
           ref={avatarRef}
           onChange={handleChange}
         />
-        <span className="popup__error profile-picture-input-error">
-          {!isValid ? "Introduce una URL válida" : ""}
+        <span className={`popup__error profile-picture-input-error ${error ? "popup__error_visible" : ""}`}>
+          {error}
         </span>
       </label>
       <button
